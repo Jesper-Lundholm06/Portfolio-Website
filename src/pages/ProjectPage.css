@@ -1,0 +1,134 @@
+.project {
+  padding: clamp(28px, 5vw, 48px) 0 clamp(72px, 10vw, 120px);
+}
+
+.project__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: clamp(36px, 6vw, 64px);
+  transition: color 0.16s var(--ease);
+}
+
+.project__back svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.2s var(--ease);
+}
+
+.project__back:hover {
+  color: var(--text);
+}
+
+.project__back:hover svg {
+  transform: translateX(-3px);
+}
+
+/* Hero */
+.project__hero {
+  max-width: 760px;
+  padding-bottom: clamp(40px, 6vw, 64px);
+  border-bottom: 1px solid var(--border);
+}
+
+.project__title {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  letter-spacing: -0.03em;
+}
+
+.project__award {
+  margin-top: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--text);
+}
+
+.project__tagline {
+  margin-top: 20px;
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.project__tags {
+  margin-top: 26px;
+}
+
+/* Overview / Challenge / Solution */
+.project__sections {
+  display: grid;
+  gap: clamp(36px, 5vw, 52px);
+  padding: clamp(44px, 6vw, 68px) 0;
+  max-width: 760px;
+}
+
+.project__block { }
+
+.project__heading {
+  font-size: 0.82rem;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-tertiary);
+  margin-bottom: 16px;
+}
+
+.project__text {
+  font-size: clamp(1rem, 1.6vw, 1.1rem);
+  color: var(--text);
+  line-height: 1.7;
+  max-width: 68ch;
+}
+
+/* Media blocks */
+.project__media-block {
+  padding-top: clamp(40px, 5vw, 56px);
+  margin-top: clamp(40px, 5vw, 56px);
+  border-top: 1px solid var(--border);
+}
+
+/* Learnings */
+.project__media-block + .project__block {
+  padding-top: clamp(40px, 5vw, 56px);
+  margin-top: clamp(40px, 5vw, 56px);
+  border-top: 1px solid var(--border);
+}
+
+.project__learnings {
+  display: grid;
+  gap: 14px;
+  max-width: 68ch;
+}
+
+.project__learnings li {
+  position: relative;
+  padding-left: 26px;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.project__learnings li::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 11px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text);
+}
+
+.project__footer-nav {
+  margin-top: clamp(48px, 7vw, 80px);
+}
+
+.project-missing {
+  padding: 140px 0;
+  text-align: center;
+  display: grid;
+  gap: 18px;
+  justify-items: center;
+}

@@ -1,0 +1,54 @@
+.pvisual {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  display: grid;
+  place-content: center;
+  gap: 8px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.pvisual::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--border-strong) 1px, transparent 1px);
+  background-size: 20px 20px;
+  opacity: 0.45;
+  mask-image: radial-gradient(circle at center, #000 30%, transparent 80%);
+}
+
+.pvisual__mark {
+  position: relative;
+  font-family: var(--font-mono);
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.pvisual__hint {
+  position: relative;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.pvisual--image {
+  display: block;
+}
+
+.pvisual--image::before {
+  display: none;
+}
+
+.pvisual--image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

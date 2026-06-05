@@ -1,0 +1,127 @@
+.hero {
+  padding: clamp(64px, 12vw, 128px) 0 clamp(56px, 9vw, 104px);
+}
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: clamp(32px, 6vw, 80px);
+  align-items: center;
+}
+
+.hero__content > * {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: hero-in 0.8s var(--ease) forwards;
+}
+.hero__eyebrow { animation-delay: 0.02s; }
+.hero__title { animation-delay: 0.1s; }
+.hero__role { animation-delay: 0.18s; }
+.hero__intro { animation-delay: 0.26s; }
+.hero__actions { animation-delay: 0.34s; }
+
+.hero__photo {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: hero-in 0.8s var(--ease) 0.2s forwards;
+}
+
+@keyframes hero-in {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero__title {
+  font-size: clamp(2.6rem, 6.5vw, 4.2rem);
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+
+.hero__role {
+  margin-top: 18px;
+  font-family: var(--font-mono);
+  font-size: clamp(0.85rem, 1.7vw, 0.98rem);
+  color: var(--text-secondary);
+  letter-spacing: -0.01em;
+}
+
+.hero__intro {
+  margin-top: 26px;
+  max-width: 50ch;
+  font-size: clamp(1rem, 1.7vw, 1.14rem);
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.hero__actions {
+  margin-top: 34px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Profile photo */
+.hero__photo-placeholder {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background:
+    radial-gradient(circle at 30% 22%, #f3f3f1, var(--bg-subtle));
+  display: grid;
+  place-content: center;
+  gap: 10px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero__photo-placeholder::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--border-strong) 1px, transparent 1px);
+  background-size: 22px 22px;
+  opacity: 0.5;
+  mask-image: radial-gradient(circle at center, #000 35%, transparent 78%);
+}
+
+.hero__photo-placeholder img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero__photo-mark {
+  position: relative;
+  font-family: var(--font-mono);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.hero__photo-hint {
+  position: relative;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+@media (max-width: 800px) {
+  .hero__inner {
+    grid-template-columns: 1fr;
+  }
+  .hero__photo {
+    order: -1;
+    max-width: 260px;
+  }
+  .hero__photo-placeholder {
+    aspect-ratio: 1 / 1;
+  }
+}
